@@ -3,6 +3,7 @@
 #include "sourcetrailconstants.h"
 
 #include <coreplugin/icore.h>
+#include <utils/guiutils.h>
 
 namespace Sourcetrail
 {
@@ -32,6 +33,18 @@ SourcetrailPluginSettingsPageWidget::SourcetrailPluginSettingsPageWidget()
 {
 	m_page = std::make_unique<Ui::SourcetrailPluginSettingsPage>();
 	m_page->setupUi(this);
+
+	// Enable 'Apply'/'Discard' buttons:
+	Utils::installMarkSettingsDirtyTriggerRecursively(this);
+
+	// Sources:
+	// https://github.com/qt-creator/qt-creator/blob/master/src/libs/utils/guiutils.h
+	// https://github.com/qt-creator/qt-creator/blob/master/src/libs/utils/guiutils.cpp#L272
+	//
+	// The above function is marked with 'Avoid', so these lines have the same effect:
+	// connect(m_page->hostaddress, &QLineEdit::textEdited, &Utils::markSettingsDirty);
+	// connect(m_page->pluginport, &QLineEdit::textEdited, &Utils::markSettingsDirty);
+	// connect(m_page->sourcetrailport, &QLineEdit::textEdited, &Utils::markSettingsDirty);
 
 	Utils::QtcSettings *s = Core::ICore::settings();
 	m_settings.fromSettings(s);
